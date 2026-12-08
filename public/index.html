@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Your contributions, connected. Explore your public Qdrant GitHub story and make a shareable contribution card."
+    />
+    <meta name="theme-color" content="#100f19" />
+    <title>Qdrant Wrapped</title>
+    <link rel="canonical" href="https://qdrant-wrapped.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="./assets/qdrant-mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="./" class="brand" aria-label="Qdrant Wrapped home"
+        ><img class="official-logo" src="./assets/qdrant-logo.svg" alt="Qdrant" /><span
+          class="brand-divider"
+        ></span
+        ><span>Wrapped</span></a
+      ><span class="community-label">A COMMUNITY PROJECT</span>
+    </header>
+    <main>
+      <section id="welcome" class="welcome">
+        <div class="intro">
+          <div id="loading-panel" hidden aria-live="polite"></div>
+          <p class="eyebrow">SMALL CONTRIBUTIONS. REAL IMPACT.</p>
+          <h1>You’re part of<br />the <em>vector.</em></h1>
+          <p class="lede">
+            Every fix, every idea, every pull request.<br />Discover the story you’re building with
+            Qdrant.
+          </p>
+          <form id="lookup">
+            <label for="handle">Your GitHub username</label>
+            <div class="handle-field">
+              <span aria-hidden="true">@</span
+              ><input
+                id="handle"
+                name="handle"
+                placeholder="your-github-handle"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label class="period-label" for="period"
+                >Timeframe<select id="period">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="all">All time</option>
+                </select></label
+              ><button class="primary" id="submit" type="submit">Find my story</button>
+            </div>
+          </form>
+          <p id="status" role="status" aria-live="polite"></p>
+          <p class="privacy">Public GitHub data. No sign-in. No tracking.</p>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="visual-grid"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="vector-core">
+            <img src="./assets/qdrant-mark.svg" alt="" /><span>YOUR IMPACT, CONNECTED</span>
+          </div>
+          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span
+          ><span class="node n4"></span>
+          <div class="floating-tag tag-one"><b>+</b> Ideas into impact</div>
+          <div class="floating-tag tag-two"><b>◇</b> Open source. Shared progress.</div>
+          <p class="visual-caption">MANY CONTRIBUTIONS.<br />ONE CONNECTED COMMUNITY.</p>
+        </div>
+      </section>
+      <section id="story" class="story" hidden aria-label="Your contribution story">
+        <h1 class="sr-only">Your Qdrant Wrapped story</h1>
+        <div class="story-top">
+          <span id="identity"></span
+          ><button id="restart" class="text-button">Try another handle</button>
+        </div>
+        <div id="progress" class="progress" role="group" aria-label="Story chapters"></div>
+        <div id="demo-notice" class="notice" hidden>
+          EXAMPLE STORY · Fictional data, for preview only
+        </div>
+        <article id="slide" class="slide" tabindex="-1"></article>
+        <nav class="story-nav" aria-label="Story navigation">
+          <button id="previous" class="secondary">Previous</button><span id="chapter"></span
+          ><button id="next" class="primary">Continue</button>
+        </nav>
+        <p id="share-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <dialog id="linkedin-dialog" class="share-dialog" aria-labelledby="linkedin-title">
+      <button class="dialog-close" id="linkedin-close" aria-label="Close LinkedIn sharing">
+        ×
+      </button>
+      <p class="kicker">READY FOR YOUR NETWORK</p>
+      <h2 id="linkedin-title">Your LinkedIn post</h2>
+      <p>
+        Open LinkedIn fills in this post. If the box is empty, paste: the post is copied when you
+        click. Attach your saved card to include the image.
+      </p>
+      <label for="linkedin-post" class="sr-only">Your generated LinkedIn post</label
+      ><textarea id="linkedin-post" rows="9"></textarea>
+      <div class="share-actions">
+        <button id="linkedin-copy" class="primary">Copy post</button
+        ><a
+          id="linkedin-open"
+          class="secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.linkedin.com/feed/?shareActive=true"
+          >Open LinkedIn</a
+        >
+      </div>
+      <p id="linkedin-status" role="status"></p>
+    </dialog>
+    <footer>
+      <span>Built for the people behind the vectors.</span>
+      <details>
+        <summary>About & data</summary>
+        <p>
+          An independent community demo, not an official Qdrant product. Reads public PRs and issues
+          in the
+          <a href="https://github.com/qdrant" target="_blank" rel="noopener noreferrer"
+            >qdrant GitHub organization</a
+          >. External integration repositories, commits, discussions and review-only activity are
+          not counted. The local server uses the existing GitHub CLI login for read-only public-data
+          requests. Credentials stay on the server. Results are cached in memory for five minutes.
+          No analytics, cookies or persistent profile storage.
+        </p>
+        <p>
+          Counts come from GitHub Search. Details cover up to 100 PRs and 100 issues; sampling and
+          incomplete searches are disclosed. Stars are paginated until found or exhausted. The top
+          reviewer is shown only after complete review pagination across merged PRs in the
+          timeframe, up to the GitHub Search 1,000-result ceiling. Archetypes are playful rules
+          based on PR titles, not an assessment of your skills. Yearly merged counts use merge date;
+          opened counts use creation date. Inspired by
+          <a href="https://haystack-wrapped.deepset.ai/" target="_blank" rel="noopener noreferrer"
+            >Haystack Wrapped</a
+          >; independently implemented.
+        </p>
+      </details>
+    </footer>
+  </body>
+</html>

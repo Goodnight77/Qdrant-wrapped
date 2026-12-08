@@ -1,0 +1,22 @@
+{
+  "name": "qdrant-wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A community-built contribution story and share card for Qdrant contributors.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run check && npm test && npm run format:check",
+    "verify:live": "node scripts/verify-live.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}
