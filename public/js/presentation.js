@@ -7,7 +7,9 @@ export const avatarUrl = (login) => `https://github.com/${encodeURIComponent(log
 export const evidenceBadge = (data) => {
   const match = data.categories.find(([name]) => name === data.archetype[0]);
   return match
-    ? `${match[1]} PRs behind your archetype`
+    ? data.evidence?.includes('mostly in')
+      ? data.evidence
+      : `${match[1]} PRs behind your archetype`
     : data.issueCount
       ? `${data.issueCount} issues that started a conversation`
       : 'Your next chapter starts here';

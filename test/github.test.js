@@ -22,7 +22,7 @@ test('specific PR themes beat generic fix/feat prefixes without double counting'
     3,
   );
   assert.ok(result.categories.some(([name]) => name === 'Knowledge Architect'));
-  assert.equal(archetypes.length, 16);
+  assert.equal(archetypes.length, 17);
 });
 test('empty and issue-only profiles get honest fallbacks', () => {
   assert.equal(summarize([], 0).archetype[0], 'Vector Explorer');
@@ -184,4 +184,35 @@ test('a short starred page mid-list does not end the star search', async () => {
   };
   const star = await loadStar('Goodnight77', { fetcher });
   assert.equal(star.status, 'found');
+});
+test('repo, labels and prefixes beat noisy title words', async () => {
+  const { classify } = await import('../public/js/archetypes.js');
+  const pr = (repo, title, labels = []) => ({
+    title,
+    labels: labels.map((name) => ({ name })),
+    repository_url: `https://api.github.com/repos/${repo}`,
+  });
+  assert.equal(classify(pr('qdrant/go-client', 'Fix typo')), 'Client Champion');
+  assert.equal(
+    classify(pr('qdrant/landing_page', 'Add multitenancy article')),
+    'Vector Storyteller',
+  );
+  assert.equal(classify(pr('qdrant/examples', 'Update readme')), 'Pathfinder');
+  assert.equal(classify(pr('qdrant/landing_page', 'hybrid cloud backup')), 'Knowledge Architect');
+  assert.equal(classify(pr('qdrant/qdrant', 'Update things', ['bug'])), 'Bug Hunter');
+  assert.equal(
+    classify(pr('qdrant/landing_page', 'Simplify the docs navigation menu')),
+    'Experience Designer',
+  );
+  assert.equal(
+    classify(pr('qdrant/landing_page', 'Polish the homepage hero copy')),
+    'Experience Designer',
+  );
+  assert.equal(classify(pr('qdrant/landing_page', 'Beginner Course polish')), 'Pathfinder');
+  assert.equal(classify(pr('qdrant/qdrant', 'Reduce search latency')), 'Speed Seeker');
+  const s = summarize(
+    [pr('qdrant/go-client', 'a'), pr('qdrant/go-client', 'b'), pr('qdrant/qdrant', 'c')],
+    0,
+  );
+  assert.equal(s.evidence, '2 of 3 PRs, mostly in qdrant/go-client');
 });

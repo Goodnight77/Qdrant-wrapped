@@ -10,6 +10,7 @@ const labels = {
   'Knowledge Architect': 'docs',
   'Vector Storyteller': 'articles',
   Pathfinder: 'tutorials',
+  'Experience Designer': 'site & UX',
   'Quality Guardian': 'tests',
   'Release Pilot': 'delivery',
   'Other contributions': 'other',

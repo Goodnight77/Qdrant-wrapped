@@ -7,7 +7,7 @@ The app uses native ES modules, browser Canvas for PNG export and a small Node.j
 1. `app.js` validates the handle and starts a cancellable lookup.
 2. `github.js` requests public profile, PR, issue, star and review data.
 3. The proxy (`server/github-proxy.mjs`) forwards only allowlisted requests with a server-side token: `GITHUB_TOKEN`, or the GitHub CLI login when running locally. Credentials never enter browser JavaScript.
-4. Archetype rules summarize PR titles. `story.js` renders escaped, deterministic markup.
+4. Archetype rules classify each PR by repository first, then GitHub labels, conventional-commit prefixes and title topics. `story.js` renders escaped, deterministic markup.
 5. `card.js` loads the logo and avatar and creates a portrait PNG. Sharing opens a draft or device share sheet; it never publishes automatically.
 
 ## What counts mean
@@ -24,7 +24,7 @@ The app uses native ES modules, browser Canvas for PNG export and a small Node.j
 
 Each reviewer counts once per PR, regardless of review count or review state. Bots and self-reviews are excluded. Ties are resolved alphabetically and labeled as ties. Reviews and merged PRs are fully paginated up to GitHub Search's 1,000-result ceiling. Incomplete history never produces a definitive top reviewer.
 
-External integration repositories, standalone commits, discussions and review-only contribution activity are not counted. Sixteen archetype definitions are present; Code Companion remains reserved until authored-review activity is supported. Archetypes are playful title-based descriptions, not skill assessments.
+External integration repositories, standalone commits, discussions and review-only contribution activity are not counted. Seventeen archetype definitions are present; Code Companion remains reserved until authored-review activity is supported. Archetypes are playful descriptions, not skill assessments.
 
 ## Limits and failure handling
 
