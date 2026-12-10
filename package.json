@@ -1,7 +1,8 @@
 {
   "name": "qdrant-wrapped",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A community-built contribution story and share card for Qdrant contributors.",
   "type": "module",
   "scripts": {

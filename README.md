@@ -84,4 +84,4 @@ Shared posts link to the canonical app URL with the user's handle and period, e.
 
 ## Brand attribution
 
-Qdrant logos come from the [official brand resources](https://qdrant.tech/brand-resources/). Qdrant names and marks belong to their respective owners. The interface uses amaranth `#DC244C`, neon blue `#6047FF`, and dark `#0B0F19`. No Haystack source code or artwork is included.
+Code is released under the [MIT License](LICENSE). Qdrant logos come from the [official brand resources](https://qdrant.tech/brand-resources/). Qdrant names and marks belong to their respective owners. The MIT license covers the code only, not the Qdrant logos or marks. The interface uses amaranth `#DC244C`, neon blue `#6047FF`, and dark `#0B0F19`. No Haystack source code or artwork is included.
